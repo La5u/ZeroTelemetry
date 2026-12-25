@@ -4,6 +4,9 @@ Blocks Minecraft's telemetry and other non-essential Mojang/Microsoft traffic. L
 
 **Minecraft 26.3 · Fabric · No Fabric API required**
 
+
+> **Modrinth Edition (Rule 1.12 compliant):** This build leaves Mojang's server blocklist untouched to comply with Modrinth Rule 1.12. For the full build (including optional server blocklist blocking), see [GitHub Releases](https://github.com/La5u/ZeroTelemetry/releases).
+
 ## Blocks by default
 - Telemetry and local telemetry logs (`logs/telemetry/`)
 - Chat reporting and chat-signing key downloads

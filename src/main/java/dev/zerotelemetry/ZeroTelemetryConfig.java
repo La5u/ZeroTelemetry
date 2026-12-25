@@ -20,7 +20,6 @@ public final class ZeroTelemetryConfig {
     public final boolean stripServerChatSignatures;
     public final boolean blockRealms;
     public final boolean blockFriendsAndPresence;
-    public final boolean blockMojangServerBlocklist;
     public final boolean hideBloatToasts;
 
     private ZeroTelemetryConfig(
@@ -30,7 +29,6 @@ public final class ZeroTelemetryConfig {
         boolean stripServerChatSignatures,
         boolean blockRealms,
         boolean blockFriendsAndPresence,
-        boolean blockMojangServerBlocklist,
         boolean hideBloatToasts
     ) {
         this.blockTelemetry = blockTelemetry;
@@ -39,7 +37,6 @@ public final class ZeroTelemetryConfig {
         this.stripServerChatSignatures = stripServerChatSignatures;
         this.blockRealms = blockRealms;
         this.blockFriendsAndPresence = blockFriendsAndPresence;
-        this.blockMojangServerBlocklist = blockMojangServerBlocklist;
         this.hideBloatToasts = hideBloatToasts;
     }
 
@@ -76,7 +73,6 @@ public final class ZeroTelemetryConfig {
             parseBool(props, "stripServerChatSignatures", false),
             parseBool(props, "blockRealms", true),
             parseBool(props, "blockFriendsAndPresence", true),
-            parseBool(props, "blockMojangServerBlocklist", true),
             parseBool(props, "hideBloatToasts", true)
         );
 
@@ -135,9 +131,6 @@ public final class ZeroTelemetryConfig {
             # Block Friends/Presence service (getFriends, updateAttributes, presence POSTs) and hide Friends UI/hotkey
             blockFriendsAndPresence=%s
 
-            # Block fetching sessionserver.mojang.com/blockedservers
-            blockMojangServerBlocklist=%s
-
             # Hide tutorial, recipe, unverified-chat, and social/friend notification toasts
             hideBloatToasts=%s
             """.formatted(
@@ -147,7 +140,6 @@ public final class ZeroTelemetryConfig {
             cfg.stripServerChatSignatures,
             cfg.blockRealms,
             cfg.blockFriendsAndPresence,
-            cfg.blockMojangServerBlocklist,
             cfg.hideBloatToasts
         );
         try {

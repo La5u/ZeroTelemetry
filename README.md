@@ -9,7 +9,7 @@ Blocks Minecraft's telemetry and other non-essential Mojang/Microsoft traffic. L
 - Chat reporting and chat-signing key downloads
 - Realms
 - Friends and presence sharing
-- Mojang's server blocklist and Xbox blocklist sync
+- Xbox blocklist sync
 - Tutorial, recipe, and chat-warning popups
 
 Toggle any of these in `config/zerotelemetry.properties` (generated on first launch; restart after editing).
@@ -23,7 +23,7 @@ Toggle any of these in `config/zerotelemetry.properties` (generated on first lau
 ## Still connects to
 - `discovery.minecraftservices.com` — service URLs
 - `api.minecraftservices.com` — public keys only
-- `sessionserver.mojang.com` — server login and profiles
+- `sessionserver.mojang.com` — server login, profiles, and Mojang's server blocklist
 - `textures.minecraft.net` — skins and capes
 - `api.mojang.com` — player name lookups
 

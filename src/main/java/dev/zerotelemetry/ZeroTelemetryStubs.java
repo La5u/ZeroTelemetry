@@ -15,9 +15,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Executor;
 import java.util.function.Consumer;
-import net.minecraft.client.multiplayer.resolver.AddressCheck;
-import net.minecraft.client.multiplayer.resolver.ResolvedServerAddress;
-import net.minecraft.client.multiplayer.resolver.ServerAddress;
 
 public final class ZeroTelemetryStubs {
     private ZeroTelemetryStubs() {}
@@ -132,18 +129,6 @@ public final class ZeroTelemetryStubs {
             }
         };
     }
-
-    public static final AddressCheck ALLOW_ALL = new AddressCheck() {
-        @Override
-        public boolean isAllowed(ResolvedServerAddress addr) {
-            return true;
-        }
-
-        @Override
-        public boolean isAllowed(ServerAddress addr) {
-            return true;
-        }
-    };
 
     public static final FriendsService SILENT_FRIENDS_SERVICE = new FriendsService() {
         @Override

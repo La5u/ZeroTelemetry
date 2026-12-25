@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 JDK="${JDK:-$HOME/.local/jdks/jdk-25.0.5.1+2/bin}"
 PRISM="${PRISM:-$HOME/.local/share/PrismLauncher}"
 VERSION="1.0.0"
-OUT="$ROOT/build/zerotelemetry-26.3-${VERSION}.jar"
+OUT="$ROOT/build/zerotelemetry-26.3-${VERSION}-modrinth.jar"
 
 CP=$(python3 - "$PRISM" <<'PY'
 import json, os, sys

@@ -8,7 +8,6 @@
   ],
   "client": [
     "AccountProfileKeyPairManagerMixin",
-    "AddressCheckMixin",
     "ChatComponentMixin",
     "GuiMixin",
     "MinecraftMixin",

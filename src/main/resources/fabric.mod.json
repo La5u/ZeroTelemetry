@@ -3,7 +3,7 @@
   "id": "zerotelemetry",
   "version": "1.0.0",
   "name": "ZeroTelemetry",
-  "description": "Auth-only networking for Minecraft 26.3: blocks Microsoft/Mojang telemetry, chat reporting, chat-signing keypairs, Realms, Friends/Presence, and Mojang server blocklist.",
+  "description": "Blocks Minecraft telemetry, chat reporting, Realms, and Friends traffic. Login, multiplayer, and skins still work.",
   "authors": ["La5u"],
   "contact": {
     "homepage": "https://github.com/La5u/ZeroTelemetry",

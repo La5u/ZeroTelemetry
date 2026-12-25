@@ -63,8 +63,9 @@ public final class ZeroTelemetryConfig {
         if (Files.exists(path)) {
             try (InputStream in = Files.newInputStream(path)) {
                 props.load(in);
-            } catch (IOException e) {
+            } catch (IOException | IllegalArgumentException e) {
                 LOGGER.warn("Failed to read {}, using defaults", path, e);
+                props.clear();
             }
         }
 
@@ -104,21 +105,22 @@ public final class ZeroTelemetryConfig {
     private static void writeDefault(Path path, ZeroTelemetryConfig cfg) {
         String content = """
             # ZeroTelemetry configuration (restart required after edits)
-            # Auth-only networking: blocks Microsoft/Mojang telemetry, chat reporting,
-            # Realms, Friends/Presence, and Mojang server blocklist while keeping
-            # online-mode server authentication and server transfers working.
+            # Blocks Minecraft telemetry and non-essential Mojang/Microsoft traffic
+            # while keeping login, multiplayer, and skins working.
 
-            # Block all Microsoft/Mojang telemetry sessions, local logs/telemetry/ directory,
+            # Block Microsoft/Mojang telemetry sessions, local logs/telemetry/ directory,
             # /player/attributes, and Xbox blocklist sync.
-            # NOTE: Disabling /player/attributes also disables Microsoft's account profanity filter flag.
+            # NOTE: Skipping /player/attributes ignores client-side account restrictions
+            # (parental controls, ban notices, profanity filter, and Xbox blocks).
             blockTelemetry=%s
 
             # Block fetching Microsoft chat-signing keypairs (api.minecraftservices.com/player/certificates).
-            # NOTE: Set this to false if you want to join strict vanilla servers with enforce-secure-profile=true.
+            # NOTE: Dedicated servers default to enforce-secure-profile=true and reject unsigned chat.
+            # Set this to false if you cannot chat on a server.
             blockChatSigningKeyPair=%s
 
-            # Disable client chat reporting (no-op reportAbuse), strip unverified chat badges,
-            # and hide the Player Reporting icon in the Pause menu (keeps Social Interactions / Hide).
+            # Disable client chat reporting (no-op reportAbuse), hide chat verification/modified-by-server
+            # markers, and hide the Player Reporting icon in the Pause menu (keeps Social Interactions / Hide).
             blockChatReporting=%s
 
             # Server/LAN only: convert outgoing player chat packets to unsigned system/disguised chat
